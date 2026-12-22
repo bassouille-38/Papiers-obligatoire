@@ -1,0 +1,176 @@
+{
+ "destinataires": [
+  "technique@c-s-p.fr",
+  "secretariat@c-s-p.fr"
+ ],
+ "types": [
+  {
+   "id": "pac",
+   "name": "Pompe à chaleur",
+   "icon": "pac",
+   "fields": [
+    {
+     "k": "c0",
+     "kind": "text",
+     "label": "Nom du client",
+     "opt": "",
+     "req": true,
+     "sec": "Client et intervention"
+    },
+    {
+     "k": "idext",
+     "kind": "id",
+     "label": "Groupe extérieur : référence et numéro de série",
+     "opt": "",
+     "req": true,
+     "sec": "Matériel"
+    },
+    {
+     "k": "idint",
+     "kind": "id",
+     "label": "Module intérieur : référence et numéro de série",
+     "opt": "",
+     "req": true,
+     "sec": "Matériel"
+    }
+   ]
+  },
+  {
+   "id": "pv",
+   "name": "Panneaux photovoltaïques",
+   "icon": "pv",
+   "xls": "consuel",
+   "fields": [
+    {
+     "k": "client",
+     "sec": "Client et raccordement",
+     "label": "Nom du client",
+     "kind": "text",
+     "req": true,
+     "opt": "",
+     "x": "C4"
+    },
+    {
+     "k": "racc",
+     "sec": "Client et raccordement",
+     "label": "Type de raccordement",
+     "kind": "choice",
+     "req": true,
+     "opt": "CAS1, CAS 2, CAS 3",
+     "x": "C7"
+    },
+    {
+     "k": "tab",
+     "sec": "Client et raccordement",
+     "label": "Installation raccordée au",
+     "kind": "choice",
+     "req": true,
+     "opt": "Tableau principal, Tableau divisionnaire",
+     "x": "C8"
+    },
+    {
+     "k": "pos1",
+     "sec": "Client et raccordement",
+     "label": "Position du champ PV 1",
+     "kind": "choice",
+     "req": true,
+     "opt": "AU SOL, EN TOITURE",
+     "x": "I7"
+    },
+    {
+     "k": "pos2",
+     "sec": "Client et raccordement",
+     "label": "Position du champ PV 2",
+     "kind": "choice",
+     "req": false,
+     "opt": "AU SOL, EN TOITURE",
+     "x": "I8"
+    },
+    {
+     "k": "mppt",
+     "sec": "Onduleurs et panneaux",
+     "label": "Onduleurs et panneaux",
+     "kind": "table",
+     "req": true,
+     "opt": "",
+     "max": 4,
+     "row0": 11,
+     "cols": [
+      {
+       "k": "B",
+       "label": "Onduleur, marque",
+       "kind": "choice",
+       "opt": "HUAWEI, APS, KOSTAL, ENPHASE"
+      },
+      {
+       "k": "C",
+       "label": "Onduleur, référence",
+       "kind": "choice",
+       "opt": "SUN2000-3KTL-L1, SUN2000-4KTL-L1, SUN2000-5KTL-L1, SUN2000-6KTL-L1, SUN2000-8K-LC0, SUN2000-10K-LC0, SUN2000MA-3KTL-M1, SUN2000MA-4KTL-M1, SUN2000MA-5KTL-M1, SUN2000MA-6KTL-M1, SUN2000MA-8KTL-M1, SUN2000MA-10KTL-M1, Micro-onduleur DS3 (880VA), Miro-onduleur DS3-L, PIKO MP plus 3.0-2, IQ7-60-M-INT"
+      },
+      {
+       "k": "F",
+       "label": "Nombre de panneaux",
+       "kind": "num",
+       "opt": ""
+      },
+      {
+       "k": "G",
+       "label": "Module PV, marque",
+       "kind": "choice",
+       "opt": "SUNPOWER, DMEGC, SYSTOVY, EURONER"
+      },
+      {
+       "k": "H",
+       "label": "Module PV, modèle",
+       "kind": "choice",
+       "opt": "DM500M10RT-B60BT, SPR-P6-375-BLK, DM375M6-60HBB-V, LAM2501105, MEPV300"
+      },
+      {
+       "k": "I",
+       "label": "Interrupteur-sectionneur DC, tension nominale",
+       "kind": "choice",
+       "opt": "600V, 1000V, Sans objet"
+      },
+      {
+       "k": "J",
+       "label": "Interrupteur-sectionneur DC, intensité nominale",
+       "kind": "choice",
+       "opt": "25A, 50A, Sans objet"
+      }
+     ]
+    },
+    {
+     "k": "bat",
+     "sec": "Batterie et fusibles",
+     "label": "Batterie et fusibles sur câble de chaîne",
+     "kind": "table",
+     "req": false,
+     "opt": "",
+     "max": 4,
+     "row0": 19,
+     "cols": [
+      {
+       "k": "B",
+       "label": "Référence batterie",
+       "kind": "choice",
+       "opt": "LUNA2000-5-E0, LUNA2000-7-E1, Pas de batterie"
+      },
+      {
+       "k": "C",
+       "label": "Calibre du fusible",
+       "kind": "choice",
+       "opt": "20A, Pas de fusible"
+      },
+      {
+       "k": "D",
+       "label": "Emplacement du fusible",
+       "kind": "choice",
+       "opt": "SUR CABLE PV ENTREE TABLEAU DC, Pas de fusible"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

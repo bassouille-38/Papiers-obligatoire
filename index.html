@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Dossiers d'installation</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone.png"><meta name="theme-color" content="#005a94"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(barlow-latin-400-normal.woff2)}@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2)}@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(barlow-latin-700-normal.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1620);--ink:light-dark(#10202c,#eaf2f7);--mut:light-dark(#4d606d,#a3b6c3);--line:light-dark(#cbd6dd,#2c404f);--blue:#005a94;--act:light-dark(#005a94,#6fc0f2);--soft:light-dark(#e6f1f8,#132a3a);--red:light-dark(#c4161c,#ff8d88);--ok:light-dark(#0b7a3b,#6bd596);--field:light-dark(#fff,#0f1f2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:32px;line-height:1.05;margin:0;font-weight:700}h2{font-size:22px;line-height:1.15;margin:0;font-weight:700}
+p{margin:0}.w{max-width:760px;margin:auto;padding-inline:16px}.mut{color:var(--mut);font-size:15px}[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--field)}
+.b{min-height:48px;padding:10px 18px;border-radius:8px;border:1.5px solid var(--act);background:none;color:var(--act);font-weight:600}
+.b.p{background:var(--blue);border-color:var(--blue);color:#fff}.b.d{border-color:var(--red);color:var(--red)}.b:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>#login{background:var(--blue);color:#fff;min-height:100vh;padding-block:12vh 40px}#login form{display:grid;gap:16px;max-width:420px}#login label{font-weight:600}#login input{margin-top:6px;background:#fff!important;color:#10202c}#login .b{background:#fff;color:#005a94;border-color:#fff}#l-m{font-weight:600}</style>
+<main id="login" hidden><div class="w"><form id="l-f"><h1>Dossiers d'installation</h1><p id="l-p">Indiquez votre nom : il figurera sur vos dossiers.</p><label>Nom et prénom<input id="l-nom" autocomplete="name" required></label><p id="l-m" role="alert"></p><button class="b" id="l-b">Continuer</button></form></div></main>
+<div id="app" hidden>
+<style>
+nav{background:var(--blue);color:#fff}nav .w{display:flex;gap:4px;align-items:center}
+nav button{background:none;border:0;border-bottom:4px solid transparent;color:#fff;min-height:52px;padding:6px 12px;font-weight:600}nav button[aria-current=page]{border-color:#fff}
+nav :focus-visible,.hero :focus-visible{outline-color:#fff}
+#sync{margin-inline-start:auto;font-size:14px;text-align:end}
+.hero{background:var(--blue);color:#fff;padding-block:18px 26px}.hero label{display:block;margin:16px 0 20px;font-weight:600}
+.hero input{margin-top:6px;border-color:#fff!important;background:#fff!important;color:#10202c}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:10px}
+.tiles button{background:#fff;color:#10202c;border:0;border-radius:10px;padding:14px 12px;min-height:122px;text-align:start;font-weight:600;line-height:1.2;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.ic{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;flex:none}.ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<nav><div class="w"><button id="n-home">Dossiers</button><button id="n-types">Modèles</button><button id="n-eq">Réglages</button><span id="sync" role="status">Connexion…</span></div></nav>
+<main id="home"><section class="hero"><div class="w"><h1>Dossiers d'installation</h1>
+<p style="margin:12px 0 20px">Technicien : <b id="tech"></b></p>
+<h2>Nouveau dossier</h2><div class="tiles" id="tiles"></div></div></section>
+<style>
+.list{padding-block:24px 60px}.list .row{margin-block:14px}.chip{min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid var(--line);background:none;font-weight:600}.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#rows button{width:100%;display:flex;gap:14px;align-items:center;text-align:start;background:none;border:0;border-top:1px solid var(--line);padding:14px 0}
+#rows b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}#rows .t{flex:1}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--act)}.bar.full i{background:var(--ok)}
+#rows .bar{margin-top:8px}.miss{color:var(--red);font-weight:600}.done{color:var(--ok);font-weight:600}
+.empty{padding:26px 18px;background:var(--soft);border-radius:10px}
+</style>
+<section class="w list"><h2>Suivi des dossiers</h2><div class="row"><input id="q" type="search" aria-label="Rechercher un dossier" placeholder="Client, adresse, technicien"></div>
+<div class="row" id="chips"></div><div id="rows"></div><p class="row"><button class="b" id="csv" hidden>Exporter la liste (CSV)</button></p></section></main>
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}.top .row{flex-wrap:nowrap}.top b{display:block;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top .bar{margin-top:10px}.top .b{flex:none;padding-inline:14px}
+#form{padding-block:8px 150px}#form section{padding-top:26px}#form h2{padding-bottom:10px;border-bottom:3px solid var(--act)}
+.f{padding:16px 0;border-bottom:1px solid var(--line);scroll-margin-top:116px}.f>.l{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-bottom:8px}
+.dot{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:700;line-height:1;background:var(--blue);color:#fff}.dot::before{content:"!"}
+.f.okk .dot{background:#0b7a3b}.f.okk .dot::before{content:"✓"}.f.opt:not(.okk) .dot{background:none;border:2px solid var(--line)}.f.opt:not(.okk) .dot::before{content:""}
+.f.err{background:light-dark(#fdeced,#3a1719);margin-inline:-10px;padding-inline:10px;border-radius:8px}.f.err .dot{background:#c4161c}
+.f small{font-weight:400;color:var(--mut);font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{min-height:48px;padding:8px 16px;border:1.5px solid var(--line);border-radius:8px;background:var(--field);font-weight:500}.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-bottom:10px}.files div{display:grid;gap:4px}.files img{width:100%;height:100px;object-fit:cover;border-radius:8px;display:block}.files a{color:var(--act);overflow-wrap:anywhere;font-size:15px}.files button{min-height:44px;border:0;background:none;color:var(--red);font-weight:600;font-size:15px}
+.tb{border:1.5px solid var(--line);border-radius:8px;padding:12px;margin:0 0 12px;display:grid;gap:12px}.tb legend{font-weight:700;padding-inline:6px}.tb label{font-size:15px}.tb label input,.tb label select{margin-top:4px}.f.err .tb :invalid{border-color:var(--red)}.tr+.tr{margin-top:14px}.foot .w{display:grid;gap:8px}#form .mail{background:var(--soft);border-radius:10px;padding:16px;margin-top:18px}#form .mail h2{border:0;padding:0}.mail ol{margin:10px 0;padding-inline-start:22px}.mail p{overflow-wrap:anywhere}.mail .row{margin-top:14px}a.b{text-decoration:none;display:inline-flex;align-items:center}.ids{display:grid;gap:10px}.ids label{font-size:15px}.pick{display:inline-flex;align-items:center;position:relative}.pick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.pick:focus-within{outline:3px solid var(--act)}
+canvas,.sig{width:100%;height:170px;background:#fff;border:1.5px solid var(--line);border-radius:8px;display:block;touch-action:none;object-fit:contain}
+.foot{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));z-index:6}.foot .b{width:100%}
+.val{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+</style>
+<main id="dos" hidden><div class="top"><div class="w"><div class="row"><button class="b" id="back">Retour</button><div class="t"><b id="dt"></b><span class="mut" id="dp"></span></div></div><div class="bar" id="db"><i></i></div></div></div>
+<div class="w" id="form"></div><div class="foot"><div class="w"><p id="fmsg" class="miss" role="alert"></p><button class="b p" id="valid"></button><button class="b" id="xls" hidden>Télécharger le fichier Excel</button></div></div></main>
+<style>
+#types{padding-block:22px 80px}#types>p{margin:8px 0 18px}.ty{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);padding:14px 0}.ty .t{flex:1}
+.ed{border-top:1px solid var(--line);padding:16px 0;display:grid;gap:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ed label,.nm{display:block;font-size:15px;font-weight:600}.ck{display:flex!important;gap:10px;align-items:center;min-height:44px}.ck input{width:24px;height:24px;accent-color:#005a94}.ed .row .b{padding-inline:12px;min-height:44px}
+#eq{padding-block:22px 80px}#eq>.row{margin-block:14px 24px}.code{background:var(--soft);border-radius:10px;padding:16px;margin-block:16px}.code b{font-size:24px;letter-spacing:.04em;user-select:all}
+</style>
+<main id="types" class="w" hidden></main>
+<main id="eq" class="w" hidden></main></div>
+<script src="pont.js"></script></body></html>
