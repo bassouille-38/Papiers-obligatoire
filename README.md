@@ -13,6 +13,7 @@ Les dossiers restent sur le téléphone de chaque technicien. **Ne mettez jamais
 Ouvrez le lien, puis **ajoutez l'application à l'écran d'accueil avant de créer un dossier** : dans Safari, « Partager », puis « Sur l'écran d'accueil » ; dans Chrome, menu, puis « Ajouter à l'écran d'accueil ». Utilisez ensuite toujours cette icône.
 
 ## Modifier les modèles ou les destinataires
-- Modèles : ouvrez le lien suivi de `#responsable`, onglet « Modèles ». Faites vos changements, puis « Exporter modeles.json ». Remplacez le fichier `modeles.json` du dépôt par celui-ci.
+- Modèles : onglet « Modèles », saisissez le mot de passe du responsable. Faites vos changements, puis « Exporter modeles.json ». Remplacez le fichier `modeles.json` du dépôt par celui-ci.
+- Mot de passe : une fois les modèles déverrouillés, saisissez le nouveau, exportez `acces.json` et remplacez ce fichier dans le dépôt. Il ne contient qu'une empreinte.
 - Destinataires : modifiez les adresses en haut de `modeles.json`.
 Les téléphones prennent la nouvelle version à la prochaine ouverture avec du réseau. Les dossiers déjà créés gardent leurs anciens champs.

@@ -14,9 +14,13 @@ window.PONT={url:i=>urls[i]||'',
 db:{doc:p=>({set:v=>ecrire(p,v),update:v=>ecrire(p,{...mem[p],...v,values:{...mem[p]?.values,...v.values}}),delete:()=>ecrire(p,undefined)}),collection:c=>({onSnapshot(f){subs[c]=f;setTimeout(()=>dire(c))}})},
 assets:{upload:async b=>{if(!/^image\/|^application\/pdf$/.test(b.type))throw Error('Seuls les images et les PDF sont acceptés.');const i=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join(''),c=new Blob([await b.arrayBuffer()],{type:b.type});try{await mettre('fichiers',i,c)}catch{throw Error('Plus assez de place sur le téléphone.')}urls[i]=URL.createObjectURL(c);return{id:i,contentType:b.type}},delete:oter},
 downloads:{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}},
-user:{canEdit:async()=>location.hash==='#responsable'}};
+user:{canEdit:async()=>false}};
+/* Mot de passe des modèles : acces.json ne contient qu'une empreinte, jamais le mot de passe */
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''),oct=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+const calc=async(m,sel,tours)=>hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:oct(sel),iterations:tours},await crypto.subtle.importKey('raw',new TextEncoder().encode(m),'PBKDF2',false,['deriveBits']),256));
+PONT.verifier=async m=>{let a;try{const r=await fetch('acces.json');if(!r.ok)throw 0;a=await r.json()}catch{throw Error('Le fichier acces.json est introuvable.')}return await calc(m,a.sel,a.tours)===a.empreinte};
+PONT.nouvelAcces=async m=>{const sel=hex(crypto.getRandomValues(new Uint8Array(16))),tours=600000;return{sel,tours,empreinte:await calc(m,sel,tours)}};
 const go=nom=>{window.MOI={id:'local',nom};$('login').hidden=true;$('app').hidden=false;const s=document.createElement('script');s.src='app.js';document.body.append(s)};
-addEventListener('hashchange',()=>location.reload());
 (async()=>{if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});
 try{window.MODELES=await(await fetch('modeles.json')).json();base=await ouvrir();for(const[k,v]of await tout('docs'))mem[k]=v;for(const[k,v]of await tout('fichiers'))urls[k]=URL.createObjectURL(v)}catch(e){$('login').hidden=false;$('l-f').querySelector('label').hidden=$('l-b').hidden=true;$('l-p').textContent="L'application n'a pas pu s'ouvrir. Quittez la navigation privée, vérifiez le réseau et réessayez.";return}
 let nom='';try{nom=JSON.parse(localStorage.getItem('di-nom'))||''}catch{}if(nom)return go(nom);
